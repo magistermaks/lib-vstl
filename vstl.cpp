@@ -293,7 +293,9 @@ namespace vstl {
 
 		if (one.starts_with("0x") || two.starts_with("0x")) hints.base = 16;
 		else if (one.starts_with("0b") || two.starts_with("0b")) hints.base = 2;
-		else if (one.starts_with('0') || two.starts_with('0')) hints.base = 8;
+		else if (one.starts_with("0o") || two.starts_with("0o")) hints.base = 8;
+		else if ((one.starts_with("0") && one != "0")) hints.base = 8;
+		else if ((two.starts_with("0") && two != "0")) hints.base = 8;
 
 		if (hints.base == 16) {
 			auto check_letter_case = [&] (char c) {
